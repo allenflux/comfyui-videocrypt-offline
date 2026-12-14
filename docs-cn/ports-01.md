@@ -1,4 +1,4 @@
-# comfyui-videocrypt · 接线图册
+# VideoCrypt · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -15,15 +15,7 @@
 
 工作流标识 `VideoDecryptBatch`　·　菜单 `VideoCrypt`
 
-```mermaid
-flowchart LR
-    N["Video Decrypt (Batch)"]
-    A["directory · STRING<br/>key · STRING"] -->|必填| N
-    N -->|输出| Z["decrypted_video_paths · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Video Decrypt (Batch) · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -37,15 +29,7 @@ flowchart LR
 
 工作流标识 `VideoDecryptFromFile`　·　菜单 `VideoCrypt`
 
-```mermaid
-flowchart LR
-    N["Video Decrypt (File)"]
-    A["encrypted_file · COMBO<br/>key · STRING"] -->|必填| N
-    N -->|输出| Z["video_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Video Decrypt (File) · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -59,15 +43,7 @@ flowchart LR
 
 工作流标识 `VideoDecryptFromPath`　·　菜单 `VideoCrypt`
 
-```mermaid
-flowchart LR
-    N["Video Decrypt (Path/URL)"]
-    A["url_or_path · STRING<br/>key · STRING"] -->|必填| N
-    N -->|输出| Z["video_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Video Decrypt (Path/URL) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -81,17 +57,7 @@ flowchart LR
 
 工作流标识 `VideoEncrypt`　·　菜单 `VideoCrypt`
 
-```mermaid
-flowchart LR
-    N["Video Encrypt"]
-    A["images · IMAGE<br/>encrypt · BOOLEAN<br/>key · STRING<br/>format · COMBO<br/>另有 1 项"] -->|必填| N
-    B["algorithm · COMBO<br/>filename_prefix · STRING<br/>subfolder · STRING<br/>image_subfolder · STRING<br/>另有 5 项"] -->|可选| N
-    N -->|输出| Z["encrypted_file_path · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Video Encrypt · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
