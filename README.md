@@ -1,47 +1,69 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="VideoCrypt · 将图像序列编码为视频并加密保存"></h1>
+# VideoCrypt
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-将图像序列编码为视频或动图并加密保存。读取时可按文件、路径或目录批量解密，便于把生成与后续处理分成两个阶段。
+## 简介
 
-## 使用示例
+将图像序列编码为视频或动图并加密保存。
 
-![载入图像序列 → 选择视频格式与帧率 → 加密保存视频 → 按路径解密检查](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 加密视频时可一并封装音轨
+- 可调节帧率、像素格式和 `crf` 画质参数
+- 支持单文件解密和整目录批量解密
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [Video Encrypt](docs-cn/ports-01.md#node-4) · `algorithm`  
+  `AES-GCM` · `AES-CBC`
+- [Video Encrypt](docs-cn/ports-01.md#node-4) · `preset`  
+  `ultrafast` · `superfast` · `veryfast` · `fast` · `medium` · `slow` · `slower` · `veryslow`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 4 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>将图像序列加密保存为视频</summary>
+
+相关节点　[Video Encrypt](docs-cn/ports-01.md#node-4) · [Video Decrypt (Path/URL)](docs-cn/ports-01.md#node-3)
+
+![将图像序列加密保存为视频](docs-cn/art/workflow.svg)
+
+![Video Encrypt 接线图](docs-cn/art/node-004.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [Video Encrypt](docs-cn/ports-01.md#node-4)。
+
+把图像序列按指定帧率编码并加密保存，后续工作流可按文件路径解密。处理多段素材时，也可以按目录批量读取，逐段核对输出。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.5**　·　**4** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-videocrypt-offline@1.0.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Video Decrypt (Batch)**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Video Encrypt`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Video Decrypt (Batch)](docs-cn/ports-01.md#node-1) | `VideoDecryptBatch` | 2 / 0 | `STRING` |
-| [Video Decrypt (File)](docs-cn/ports-01.md#node-2) | `VideoDecryptFromFile` | 2 / 0 | `STRING` |
-| [Video Decrypt (Path/URL)](docs-cn/ports-01.md#node-3) | `VideoDecryptFromPath` | 2 / 0 | `STRING` |
-| [Video Encrypt](docs-cn/ports-01.md#node-4) | `VideoEncrypt` | 5 / 9 | `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
